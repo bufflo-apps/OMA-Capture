@@ -1,0 +1,60 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Snagit-style core only: region/full/window capture (X11 maim/scrot), annotation editor (arrow/rect/ellipse/pen/text/step numbers/mosaic/blur), save png/jpg with name rule, clipboard copy, capture history. Rust+Tauri, 10 themes, English default / Korean saved. Wayland capture may not work (warning bar shown).",
+      "features": [
+        "Region / full screen / window capture with delay (X11, maim preferred)",
+        "Annotate: arrow, rectangle, ellipse, pen, text, step numbers, mosaic, blur",
+        "Select/move/delete annotations, undo/redo, zoom fit/50/100/200%",
+        "Save PNG/JPG, capture folder + file name rule {date}{time}{datetime}{n}, never overwrites",
+        "Copy to clipboard, auto-copy after capture option",
+        "Capture history list (open, delete to trash), open/drag-drop/paste image",
+        "Configurable in-app shortcuts; global hotkey via omacapture --region/--full/--window in KDE shortcuts",
+        "Optional autostart on login (Settings toggle, ~/.config/autostart/omacapture.desktop; never auto-registered)",
+        "Common progress/status card: start card with current item, real count + % (indeterminate when unknown, no fake %), done notice + close, failed notice stays until closed"
+      ],
+      "github": "",
+      "id": "omacapture",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v4",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Capture. v2 adds optional autostart toggle (Bufflo request 2026-12-22). PC build/run and real screen capture not yet confirmed. Needs maim/xdotool/xclip on the PC. v3 2026-12-23 common progress/status card; PC build/run not yet confirmed.",
+      "name": "OMA-Capture",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-22",
+          "memo": "",
+          "note": "First version: region/full/window capture, annotation editor (arrow/rect/ellipse/pen/text/step/mosaic/blur), save png/jpg with name rule, clipboard copy, history, settings (folder/rule/shortcuts), 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-22",
+          "memo": "",
+          "note": "Autostart on login: Settings toggle creates/removes ~/.config/autostart/omacapture.desktop, status shown on launch, never auto-registered. Existing capture/editor features unchanged.",
+          "status": "이전",
+          "version": "v2"
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-23",
+          "note": "Common progress/status card (pastel caramel): capture, save, copy, history load/open/delete and settings save now show a status card at start (indeterminate — no fake %), a done notice with close button, and a failed notice that stays until closed. Existing toast/status text kept.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Capture (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omacapture"
+    }
+  ]
+}

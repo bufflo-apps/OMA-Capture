@@ -1,0 +1,15 @@
+[package]
+name = "omacapture-core"
+version = "0.4.0"
+edition = "2021"
+description = "OMA-Capture core logic (capture commands, filename rules, history, annotation raster ops)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+base64 = "0.22"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+serde_json = "1"

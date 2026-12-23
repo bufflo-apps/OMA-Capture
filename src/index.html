@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-Capture</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="cap-group">
+    <button id="btn-region" class="cap-btn primary" data-i18n="region">▭ Region</button>
+    <button id="btn-full" class="cap-btn" data-i18n="full">⛶ Full screen</button>
+    <button id="btn-window" class="cap-btn" data-i18n="window">▦ Window</button>
+    <label class="delay"><span data-i18n="delay">Delay</span>
+      <select id="delay-sel">
+        <option value="0">0s</option><option value="300" selected>0.3s</option>
+        <option value="1000">1s</option><option value="3000">3s</option><option value="5000">5s</option>
+      </select>
+    </label>
+  </div>
+  <div class="spacer"></div>
+  <span id="env-badge" class="env-badge" hidden></span>
+  <span id="autostart-badge" class="env-badge" hidden></span>
+  <button id="btn-open" data-i18n="open">Open image</button>
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <button id="btn-copy" data-i18n="copy">Copy</button>
+  <button id="btn-save" class="primary" data-i18n="save">Save</button>
+  <select id="theme-sel" title="Theme"></select>
+  <select id="lang-sel" title="Language">
+    <option value="en">English</option><option value="ko">한국어</option>
+  </select>
+  <button id="btn-settings" data-i18n="settings">⚙ Settings</button>
+</header>
+
+<div id="wayland-bar" hidden></div>
+
+<main>
+  <aside id="history">
+    <div class="side-head"><span data-i18n="history">History</span>
+      <button id="btn-refresh-history" title="Refresh">↻</button></div>
+    <div id="history-list"></div>
+    <div id="history-empty" data-i18n="historyEmpty">No captures yet</div>
+  </aside>
+
+  <section id="editor-wrap">
+    <div id="toolbar">
+      <button data-tool="select" class="tool" data-i18n-title="toolSelect" title="Select / move">✥</button>
+      <button data-tool="arrow" class="tool active" data-i18n-title="toolArrow" title="Arrow">➜</button>
+      <button data-tool="rect" class="tool" data-i18n-title="toolRect" title="Rectangle">▭</button>
+      <button data-tool="ellipse" class="tool" data-i18n-title="toolEllipse" title="Ellipse">◯</button>
+      <button data-tool="pen" class="tool" data-i18n-title="toolPen" title="Pen">✎</button>
+      <button data-tool="text" class="tool" data-i18n-title="toolText" title="Text">T</button>
+      <button data-tool="step" class="tool" data-i18n-title="toolStep" title="Step number">①</button>
+      <button data-tool="mosaic" class="tool" data-i18n-title="toolMosaic" title="Mosaic">▦</button>
+      <button data-tool="blur" class="tool" data-i18n-title="toolBlur" title="Blur">≋</button>
+      <span class="sep"></span>
+      <input type="color" id="color-input" value="#e03131" title="Color">
+      <div id="swatches"></div>
+      <label class="ctl"><span data-i18n="width">Width</span>
+        <input type="range" id="width-input" min="1" max="16" value="4"><b id="width-val">4</b></label>
+      <label class="ctl"><span data-i18n="fontSize">Text</span>
+        <input type="range" id="font-input" min="12" max="72" value="28"><b id="font-val">28</b></label>
+      <span class="sep"></span>
+      <button id="btn-undo" data-i18n="undo">↩ Undo</button>
+      <button id="btn-redo" data-i18n="redo">↪ Redo</button>
+      <button id="btn-delete-shape" data-i18n="delShape">Delete</button>
+      <button id="btn-clear" data-i18n="clear">Clear all</button>
+      <span class="spacer"></span>
+      <label class="ctl"><span data-i18n="zoom">Zoom</span>
+        <select id="zoom-sel">
+          <option value="fit" selected>Fit</option><option value="0.5">50%</option>
+          <option value="1">100%</option><option value="2">200%</option>
+        </select></label>
+    </div>
+    <div id="canvas-scroll">
+      <div id="canvas-holder">
+        <canvas id="canvas"></canvas>
+        <div id="empty-state">
+          <div class="empty-icon">▭</div>
+          <p data-i18n="emptyHint">Capture a region, the full screen, or a window — then annotate here.</p>
+          <p class="muted" id="empty-shortcuts"></p>
+        </div>
+        <input id="text-editor" hidden>
+      </div>
+    </div>
+    <div id="statusbar"><span id="status-text"></span><span class="spacer"></span><span id="img-info"></span></div>
+  </section>
+</main>
+
+<div id="settings-modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><b data-i18n="settings">⚙ Settings</b>
+      <button id="settings-close">✕</button></div>
+    <label><span data-i18n="captureDir">Capture folder</span>
+      <input id="set-dir" placeholder="~/Pictures/OMACapture"></label>
+    <label><span data-i18n="namePattern">File name rule</span>
+      <input id="set-pattern" placeholder="capture-{datetime}">
+      <small class="muted">{date} {time} {datetime} {n}</small></label>
+    <label><span data-i18n="format">Save format</span>
+      <select id="set-format"><option value="png">PNG</option><option value="jpg">JPG</option></select></label>
+    <label class="check"><input type="checkbox" id="set-copy-after">
+      <span data-i18n="copyAfter">Copy to clipboard after capture</span></label>
+    <label class="check"><input type="checkbox" id="set-autostart">
+      <span data-i18n="autostart">Start OMA-Capture when I log in</span></label>
+    <small class="muted" id="autostart-status"></small>
+    <fieldset>
+      <legend data-i18n="shortcuts">Shortcuts (while app is focused)</legend>
+      <label><span data-i18n="region">▭ Region</span><input id="set-sc-region" class="sc-input"></label>
+      <label><span data-i18n="full">⛶ Full screen</span><input id="set-sc-full" class="sc-input"></label>
+      <label><span data-i18n="window">▦ Window</span><input id="set-sc-window" class="sc-input"></label>
+      <label><span data-i18n="save">Save</span><input id="set-sc-save" class="sc-input"></label>
+      <label><span data-i18n="copy">Copy</span><input id="set-sc-copy" class="sc-input"></label>
+      <small class="muted" data-i18n="globalHint">For a global hotkey, bind these commands in KDE System Settings → Shortcuts:</small>
+      <code class="cmd">omacapture --region</code>
+      <code class="cmd">omacapture --full</code>
+      <code class="cmd">omacapture --window</code>
+    </fieldset>
+    <p class="muted" id="settings-env"></p>
+    <div class="modal-foot">
+      <button id="settings-cancel" data-i18n="cancel">Cancel</button>
+      <button id="settings-save" class="primary" data-i18n="saveSettings">Save settings</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="demo-badge" hidden>DEMO</div>
+<footer>omacapture-v4 · v0.4.0</footer>
+<script src="progress.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
