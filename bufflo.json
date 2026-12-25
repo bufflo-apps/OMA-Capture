@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v4",
  "display_version": "0.4.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Snagit-style core only: region/full/window capture (X11 maim/scrot), annotation editor (arrow/rect/ellipse/pen/text/step numbers/mosaic/blur), save png/jpg with name rule, clipboard copy, capture history. Rust+Tauri, 10 themes, English default / Korean saved. Wayland capture may not work (warning bar shown).",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Capture",
